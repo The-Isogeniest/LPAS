@@ -12,7 +12,7 @@ All three come with the lattice TDPKE and real NIZK proofs from LaZer.
 
 ## Protocol overview
 
-![LPAS protocol as a sequence diagram](docs/protocol_sequence.svg)
+![LPAS protocol as a sequence diagram](docs/protocol_sequence.png)
 
 1. The buyer posts a request and delegates to the proxies.
 2. The seller answers with an advertisement: the witness, encrypted to the buyer and the seller,
