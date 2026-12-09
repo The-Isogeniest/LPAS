@@ -1,0 +1,2 @@
+numpy>=1.24
+cffi>=1.15      # only for the LaZer back end (nizk_lazer/)

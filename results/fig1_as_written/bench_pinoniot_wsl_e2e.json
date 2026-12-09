@@ -1,0 +1,253 @@
+{
+  "profile": "pinoniot",
+  "mode": "real",
+  "end_to_end": true,
+  "nizk_backend": "LaZer (lin proofs, binarized ternary witnesses)",
+  "nizk_real": true,
+  "nizk_real_req": true,
+  "nizk_real_advt": true,
+  "timings": {
+    "Setup (TS.KeyGen N=8, t=5), one-time": {
+      "runs": 10,
+      "mean_ms": 10.58163229990896,
+      "median_ms": 10.23566700041556,
+      "min_ms": 9.626471000956371,
+      "max_ms": 12.270279999938793,
+      "stdev_ms": 0.7806285631054977
+    },
+    "Gen_R (the statement/witness being sold), given": {
+      "runs": 10,
+      "mean_ms": 0.32391129971074406,
+      "median_ms": 0.283904500065546,
+      "min_ms": 0.2743109998846194,
+      "max_ms": 0.6209789989952696,
+      "stdev_ms": 0.10080335634029627
+    },
+    "[buyer] ReqGen (incl. NIZK.Prove R_req)": {
+      "runs": 10,
+      "mean_ms": 123.01254479989439,
+      "median_ms": 130.62814550085022,
+      "min_ms": 68.47197800016147,
+      "max_ms": 171.29684499923314,
+      "stdev_ms": 32.192185785844444
+    },
+    "[seller] AdGen (incl. ReqVerify and NIZK.Prove R_advt)": {
+      "runs": 10,
+      "mean_ms": 1607.7838536000854,
+      "median_ms": 1621.441090499502,
+      "min_ms": 1330.1791550002235,
+      "max_ms": 1931.2111050003296,
+      "stdev_ms": 177.89852652905319
+    },
+    "[each proxy] AdVerify, mean over proxies": {
+      "runs": 10,
+      "mean_ms": 1162.305456739923,
+      "median_ms": 1180.4920958000366,
+      "min_ms": 1013.994929999535,
+      "max_ms": 1270.247731800191,
+      "stdev_ms": 99.22520405337639
+    },
+    "[each proxy] AdVerify, slowest proxy": {
+      "runs": 10,
+      "mean_ms": 1173.2088319997274,
+      "median_ms": 1196.4070764997814,
+      "min_ms": 1017.3628489992552,
+      "max_ms": 1280.394231000173,
+      "stdev_ms": 100.27055032253287
+    },
+    "[each proxy] ShareProxySign_1 (all executions), mean over proxies": {
+      "runs": 10,
+      "mean_ms": 5.19434083973465,
+      "median_ms": 3.5238247999586747,
+      "min_ms": 1.7361698002787307,
+      "max_ms": 18.354689599436824,
+      "stdev_ms": 4.770509264392845
+    },
+    "[each proxy] ShareProxySign_1 (all executions), slowest proxy": {
+      "runs": 10,
+      "mean_ms": 5.782501800058526,
+      "median_ms": 3.893627000252309,
+      "min_ms": 1.989345000765752,
+      "max_ms": 19.32841300003929,
+      "stdev_ms": 4.900762562277795
+    },
+    "[each proxy] ShareProxySign_2 (all executions), mean over proxies": {
+      "runs": 10,
+      "mean_ms": 8.688344299989694,
+      "median_ms": 6.04252360008104,
+      "min_ms": 2.717757200662163,
+      "max_ms": 30.46498480034643,
+      "stdev_ms": 8.002557232806412
+    },
+    "[each proxy] ShareProxySign_2 (all executions), slowest proxy": {
+      "runs": 10,
+      "mean_ms": 9.439783499510668,
+      "median_ms": 6.843654999102,
+      "min_ms": 2.759112001513131,
+      "max_ms": 32.90126399588189,
+      "stdev_ms": 8.587403145845487
+    },
+    "[each proxy] ShareProxySign_3 (all executions), mean over proxies": {
+      "runs": 10,
+      "mean_ms": 17.137095580037567,
+      "median_ms": 12.198231899856182,
+      "min_ms": 5.576813599691377,
+      "max_ms": 58.77425920043606,
+      "stdev_ms": 15.323795911921652
+    },
+    "[each proxy] ShareProxySign_3 (all executions), slowest proxy": {
+      "runs": 10,
+      "mean_ms": 17.836245099715597,
+      "median_ms": 13.026743999944301,
+      "min_ms": 5.627968999760924,
+      "max_ms": 60.55007199756801,
+      "stdev_ms": 15.670154811089038
+    },
+    "[each proxy] own total (AdVerify + its rounds), mean over proxies": {
+      "runs": 10,
+      "mean_ms": 1193.325237459685,
+      "median_ms": 1202.8801111997382,
+      "min_ms": 1031.8298798007163,
+      "max_ms": 1377.8416654004104,
+      "stdev_ms": 109.39960241438206
+    },
+    "[combiner] ProxySignCombine (all executions)": {
+      "runs": 10,
+      "mean_ms": 0.7791682000970468,
+      "median_ms": 0.7779575007589301,
+      "min_ms": 0.6922070006112335,
+      "max_ms": 0.8872250000422355,
+      "stdev_ms": 0.06541659804532896
+    },
+    "[proxies] signing phase latency (parallel, incl. RTT per round)": {
+      "runs": 10,
+      "mean_ms": 1208.773167499021,
+      "median_ms": 1222.319251499357,
+      "min_ms": 1042.6827860010235,
+      "max_ms": 1404.877809996833,
+      "stdev_ms": 112.33529788439887
+    },
+    "[proxies] signing phase total computation (all proxies)": {
+      "runs": 10,
+      "mean_ms": 5967.405355498522,
+      "median_ms": 6015.2393754988225,
+      "min_ms": 5159.874647002653,
+      "max_ms": 6889.94634500159,
+      "stdev_ms": 546.9720465525788
+    },
+    "[seller] Adapt (incl. ProxyPreVerify with AdVerify)": {
+      "runs": 10,
+      "mean_ms": 1185.5959638001877,
+      "median_ms": 1197.6795225000387,
+      "min_ms": 1019.0234889996646,
+      "max_ms": 1396.6178210012004,
+      "stdev_ms": 124.68539924505617
+    },
+    "[anyone] Verify final signature": {
+      "runs": 10,
+      "mean_ms": 0.7611739998537814,
+      "median_ms": 0.755533998926694,
+      "min_ms": 0.7152070011215983,
+      "max_ms": 0.8193270004994702,
+      "stdev_ms": 0.03644237300292701
+    },
+    "[buyer] ProxyExt": {
+      "runs": 10,
+      "mean_ms": 0.5426992998764035,
+      "median_ms": 0.5455224991237628,
+      "min_ms": 0.5145779996382771,
+      "max_ms": 0.565427999390522,
+      "stdev_ms": 0.01617651648978633
+    },
+    "[buyer] ReqExt": {
+      "runs": 10,
+      "mean_ms": 2.8441345999453915,
+      "median_ms": 2.79776349907479,
+      "min_ms": 2.7030359997297637,
+      "max_ms": 3.2356860010622768,
+      "stdev_ms": 0.15520228042847203
+    },
+    "Exchange latency: critical path, proxies in parallel": {
+      "runs": 10,
+      "mean_ms": 4129.313537598864,
+      "median_ms": 4136.546181497579,
+      "min_ms": 3582.611518993872,
+      "max_ms": 4629.29708399497,
+      "stdev_ms": 371.0772627093524
+    },
+    "Exchange total computation: all parties summed": {
+      "runs": 10,
+      "mean_ms": 8887.945725598365,
+      "median_ms": 8929.466305497044,
+      "min_ms": 7839.575273992523,
+      "max_ms": 10054.690117003702,
+      "stdev_ms": 792.4833666845674
+    },
+    "  buyer: own computation": {
+      "runs": 10,
+      "mean_ms": 126.39937869971618,
+      "median_ms": 134.06495399976848,
+      "min_ms": 71.80913200136274,
+      "max_ms": 174.54395899767405,
+      "stdev_ms": 32.18683401912075
+    },
+    "  seller: own computation": {
+      "runs": 10,
+      "mean_ms": 2793.379817400273,
+      "median_ms": 2795.995941000001,
+      "min_ms": 2366.9911220003996,
+      "max_ms": 3201.8820450011845,
+      "stdev_ms": 278.9576819531562
+    },
+    "  each proxy: own computation (mean)": {
+      "runs": 10,
+      "mean_ms": 1193.325237459685,
+      "median_ms": 1202.8801111997382,
+      "min_ms": 1031.8298798007163,
+      "max_ms": 1377.8416654004104,
+      "stdev_ms": 109.39960241438206
+    }
+  },
+  "sizes": {
+    "vk_kib": 2.265625,
+    "sig_kib": 6.5322265625,
+    "presig_kib": 6.5322265625,
+    "tdpke_pk_kib": 3.25,
+    "ct_kib": 32.5,
+    "pi_req_kib": 26.810546875,
+    "pi_advt_kib": 86.25517578125,
+    "req_kib": 33.310546875,
+    "advt_kib": 122.00517578125,
+    "proof_size_source": "real LaZer proofs, this run",
+    "threshold_message_bytes_per_party": {
+      "round1": 32,
+      "round2": 9761,
+      "round3": 6400
+    }
+  },
+  "extra": {
+    "rtt_ms": 0.0,
+    "seller_skips_adverify": false,
+    "N": 8,
+    "t": 5,
+    "act": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "attempts_mean": 2.9
+  },
+  "system": {
+    "host": "wsl",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "processor": "",
+    "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+    "cores": 8
+  },
+  "trials": 10,
+  "nizk_trials": 10
+}

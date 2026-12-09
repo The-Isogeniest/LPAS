@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.idea/
+_to_delete/
+nizk_lazer/build/
+nizk_lazer/lazer/
+results/demo_objects/
+results/paper/*.aux
+results/paper/*.log
+results/*_laptop*
+nizk_lazer/results/*_laptop*

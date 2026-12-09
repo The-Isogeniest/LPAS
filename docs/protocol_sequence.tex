@@ -1,0 +1,70 @@
+% LPAS protocol as a sequence diagram (parties and order of the algorithms, Fig. 1 of the paper).
+
+\documentclass[border=6pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,
+  msg/.style={-{Latex[length=2.2mm]},thick},
+  rd/.style={-{Latex[length=2.2mm]},dashed},
+  nz/.style={draw,fill=orange!25,minimum width=3mm,minimum height=5mm,inner sep=0pt},
+  lt/.style={draw,fill=teal!18,minimum width=3mm,minimum height=5mm,inner sep=0pt},
+  lab/.style={align=left,inner sep=1.5pt,fill=white},
+  ml/.style={align=center,inner sep=1.5pt,fill=white,above},
+  phase/.style={gray!70!black,font=\scriptsize\itshape,anchor=south west,inner sep=1pt},
+  party/.style={draw,rounded corners=2pt,fill=gray!12,minimum width=30mm,minimum height=8mm,align=center}]
+\def\xB{0} \def\xP{6.2} \def\xS{12.8} \def\xL{18.6}
+\newcommand{\alg}[1]{\ensuremath{\mathsf{#1}}}
+% lifelines (drawn first, label boxes cover them)
+\foreach \x in {\xB,\xP,\xS,\xL} \draw[gray!60] (\x,-0.45) -- (\x,-15.35);
+% parties
+\node[party] at (\xB,0) {\small\textbf{Buyer}};
+\node[party] at (\xP,0) {\small\textbf{Proxies}\\[-1pt]{\scriptsize one, or $t$ of $N$}};
+\node[party] at (\xS,0) {\small\textbf{Seller}};
+\node[party] at (\xL,0) {\small\textbf{Bulletin board}\\[-1pt]{\scriptsize ledger}};
+% setup
+\node[draw,dashed,rounded corners=2pt,fill=gray!5,minimum width=19.6cm,minimum height=6mm,align=center]
+  at ({(\xB+\xL)/2},-1.15) {\alg{Setup} (once): public parameters, CRS, and the proxy key pair $(\mathsf{vk},\mathsf{sk})$; in the threshold case $\mathsf{sk}$ is shared among the $N$ proxies};
+% ---------------- request and advertisement
+\draw[gray,densely dotted] (-1.6,-1.75) -- (20.2,-1.75);
+\node[phase] at (-1.6,-1.75) {1. request and advertisement};
+\node[nz] at (\xB,-2.45) {};
+\node[lab,anchor=west] at (\xB+0.3,-2.45) {\alg{ReqGen}: key pair $(\mathsf{sk}_B,\mathsf{pk}_B)$,\\ proves $\pi_{\mathsf{req}}$ (buyer's key is well formed)};
+\draw[msg] (\xB,-3.35) -- (\xL,-3.35) node[ml,pos=0.62] {$\mathsf{req}=(\mathsf{stmt},\mathsf{pk}_B,\pi_{\mathsf{req}})$};
+\draw[msg] (\xB,-3.95) -- (\xP,-3.95) node[ml,pos=0.5] {delegates: reference to $\mathsf{req}$};
+\draw[rd] (\xL,-4.55) -- (\xS,-4.55) node[ml,pos=0.5] {reads $\mathsf{req}$};
+\node[nz,minimum height=11mm] at (\xS,-5.6) {};
+\node[lab,anchor=east] at (\xS-0.3,-5.6) {\alg{AdGen}: \alg{ReqVerify}; $(\mathsf{stmt}',\mathsf{wit}')\gets\alg{Gen}_R$;\\ $\mathsf{ct}\gets\alg{Enc}(\mathsf{pk}_B+\mathsf{pk}_S,\mathsf{wit})$ with $\mathsf{pk}_S=\mathsf{stmt}'$;\\ proves $\pi_{\mathsf{advt}}$ ($\mathsf{ct}$ encrypts a witness for $\mathsf{stmt}$)};
+\draw[msg] (\xS,-6.65) -- (\xP,-6.65) node[ml,pos=0.5] {$\mathsf{advt}=(\mathsf{stmt}',\mathsf{ct},\pi_{\mathsf{advt}})$};
+% ---------------- signing
+\draw[gray,densely dotted] (-1.6,-7.15) -- (20.2,-7.15);
+\node[phase] at (-1.6,-7.15) {2. signing};
+\node[nz] at (\xP,-7.75) {};
+\node[lab,anchor=west] at (\xP+0.3,-7.75) {\alg{AdVerify}: checks $\pi_{\mathsf{req}}$ and $\pi_{\mathsf{advt}}$ (each proxy)};
+\node[lt,minimum height=11mm] at (\xP,-9.0) {};
+\node[lab,anchor=west] at (\xP+0.3,-9.0) {\alg{ProxySign}: pre-signature $\tilde\sigma$ for $\mathsf{stmt}'$\\[1pt]
+  threshold: three rounds among the $t$ proxies,\\ \alg{ShareProxySign}$_{1,2,3}$, then \alg{ProxySignCombine}};
+\draw[-{Latex[length=1.8mm]}] (\xP-0.15,-8.55) arc[start angle=90,end angle=270,radius=0.45];
+\node[gray!70!black,font=\scriptsize,anchor=east] at (\xP-0.65,-9.0) {3 rounds};
+\draw[msg] (\xP,-10.2) -- (\xS,-10.2) node[ml,pos=0.5] {pre-signature $\tilde\sigma$};
+% ---------------- settlement
+\draw[gray,densely dotted] (-1.6,-10.7) -- (20.2,-10.7);
+\node[phase] at (-1.6,-10.7) {3. settlement};
+\node[lt,minimum height=7mm] at (\xS,-11.35) {};
+\node[lab,anchor=west] at (\xS+0.3,-11.35) {\alg{Adapt}: \alg{ProxyPreVerify},\\ $\sigma\gets\tilde\sigma$ adapted with $\mathsf{wit}'$};
+\draw[msg] (\xS,-12.1) -- (\xL,-12.1) node[ml,pos=0.5] {$\sigma$ (payment)};
+\node[lt] at (\xL,-12.7) {};
+\node[lab,anchor=east] at (\xL-0.3,-12.7) {$\Pi.\alg{Verify}(\mathsf{vk},\sigma)$ (anyone)};
+\draw[rd] (\xL,-13.3) -- (\xP,-13.3) node[ml,pos=0.5] {reads $\sigma$};
+\node[lt] at (\xP,-13.9) {};
+\node[lab,anchor=west] at (\xP+0.3,-13.9) {\alg{ProxyExt}$(\tilde\sigma,\sigma)\to\mathsf{wit}'$};
+\draw[msg] (\xP,-14.45) -- (\xB,-14.45) node[ml,pos=0.5] {$\mathsf{wit}'$};
+\node[lt,minimum height=7mm] at (\xB,-15.0) {};
+\node[lab,anchor=west] at (\xB+0.3,-15.0) {\alg{ReqExt}: \alg{PartDec} with $\mathsf{sk}_B$ and with $\mathsf{wit}'$,\\ \alg{DecAggr}$\to\mathsf{wit}$ for $\mathsf{stmt}$};
+% legend
+\node[nz] at (-1.2,-16.1) {}; \node[lab,anchor=west] at (-1.0,-16.1) {step with a NIZK proof or its verification};
+\node[lt] at (5.6,-16.1) {}; \node[lab,anchor=west] at (5.8,-16.1) {lattice operations only};
+\draw[msg] (9.6,-16.1) -- (10.6,-16.1); \node[lab,anchor=west] at (10.7,-16.1) {message};
+\draw[rd] (12.3,-16.1) -- (13.3,-16.1); \node[lab,anchor=west] at (13.4,-16.1) {read from the bulletin board};
+\end{tikzpicture}
+\end{document}
