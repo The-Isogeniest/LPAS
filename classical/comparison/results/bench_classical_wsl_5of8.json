@@ -1,0 +1,32 @@
+{
+  "label": "wsl_5of8",
+  "cpu": "Intel(R) Core(TM) Ultra 7 258V",
+  "trials": 160,
+  "presign_runs": 160,
+  "setup": {"mean_ms": 24.747654, "median_ms": 24.608479, "sd_ms": 0.455537, "runs": 5},
+  "dlog_table_ms": 22.789,
+  "single": {
+    "KeyGen": {"mean_ms": 0.022415, "median_ms": 0.014051, "sd_ms": 0.092619, "runs": 160},
+    "ReqGen": {"mean_ms": 0.047347, "median_ms": 0.043415, "sd_ms": 0.036937, "runs": 160},
+    "ReqVerify": {"mean_ms": 0.062612, "median_ms": 0.061361, "sd_ms": 0.002807, "runs": 160},
+    "AdGen": {"mean_ms": 46.914860, "median_ms": 46.503351, "sd_ms": 1.136679, "runs": 160},
+    "TDPKE.Enc": {"mean_ms": 0.937305, "median_ms": 0.921588, "sd_ms": 0.042310, "runs": 160},
+    "NIZK.Prove R_advt": {"mean_ms": 45.966547, "median_ms": 45.534877, "sd_ms": 1.105836, "runs": 160},
+    "AdVerify": {"mean_ms": 8.084469, "median_ms": 8.026204, "sd_ms": 0.167363, "runs": 160},
+    "NIZK.Verify R_advt": {"mean_ms": 8.016144, "median_ms": 7.953601, "sd_ms": 0.185910, "runs": 160},
+    "ProxySign (PreSign)": {"mean_ms": 0.030109, "median_ms": 0.029379, "sd_ms": 0.003045, "runs": 160},
+    "ProxyPreVerify": {"mean_ms": 0.062154, "median_ms": 0.060878, "sd_ms": 0.006420, "runs": 160},
+    "Adapt": {"mean_ms": 0.000331, "median_ms": 0.000333, "sd_ms": 0.000051, "runs": 160},
+    "Verify": {"mean_ms": 0.060307, "median_ms": 0.059948, "sd_ms": 0.004683, "runs": 160},
+    "ProxyExt": {"mean_ms": 0.014923, "median_ms": 0.014898, "sd_ms": 0.001552, "runs": 160},
+    "ReqExt": {"mean_ms": 1.958118, "median_ms": 1.949160, "sd_ms": 0.117505, "runs": 160},
+    "Sigma prove": {"mean_ms": 1.582970, "median_ms": 1.474321, "sd_ms": 1.025907, "runs": 160},
+    "Range prove": {"mean_ms": 44.464508, "median_ms": 44.181627, "sd_ms": 0.922302, "runs": 160},
+    "Sigma verify": {"mean_ms": 2.433364, "median_ms": 2.411964, "sd_ms": 0.215341, "runs": 160},
+    "Range verify": {"mean_ms": 5.582781, "median_ms": 5.526129, "sd_ms": 0.138431, "runs": 160}
+  },
+  "sizes_bytes": {"vk": 33, "pi_req": 64, "req": 130, "ct": 1056, "pi_advt": 1908, "pi_advt_sigma": 1088, "pi_advt_range": 820, "advt": 2997, "presignature": 65, "signature": 65, "wit": 32, "round1": 32, "round2": 33, "round3": 34},
+  "threshold": [
+    {"t": 4, "n": 8, "active": 5, "dkg_per_party": {"mean_ms": 1.863141, "median_ms": 1.839265, "sd_ms": 0.061801, "runs": 40}, "adverify": {"mean_ms": 8.114584, "median_ms": 8.126879, "sd_ms": 0.138373, "runs": 15}, "round1": {"mean_ms": 0.024308, "median_ms": 0.023697, "sd_ms": 0.005447, "runs": 800}, "round2": {"mean_ms": 0.000020, "median_ms": 0.000019, "sd_ms": 0.000006, "runs": 800}, "round3": {"mean_ms": 0.072374, "median_ms": 0.071309, "sd_ms": 0.004812, "runs": 800}, "presign_per_proxy": {"mean_ms": 0.096703, "median_ms": 0.095140, "sd_ms": 0.007250, "runs": 800}, "combine": {"mean_ms": 0.420071, "median_ms": 0.414554, "sd_ms": 0.021783, "runs": 160}, "latency": {"mean_ms": 57.697300, "median_ms": 57.688321, "sd_ms": 0.035777, "runs": 160}, "total": {"mean_ms": 90.534539, "median_ms": 90.528340, "sd_ms": 0.052285, "runs": 160}}
+  ]
+}

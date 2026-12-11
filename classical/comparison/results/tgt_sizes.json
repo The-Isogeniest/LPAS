@@ -1,0 +1,17 @@
+{
+  "paillier_modulus_bits": 3072,
+  "req": 33,
+  "advt": 449,
+  "advt_bincode": 853,
+  "paillier_ct": 768,
+  "pi_log_commitment": 2686,
+  "pi_log_proof": 1980,
+  "pve": 5438,
+  "pve_bincode": 6236,
+  "cwe": 81,
+  "round_bytes": [2, 32, 33, 5584, 34],
+  "proxy_output": 866,
+  "signature": 65,
+  "buyer_share": 34,
+  "blinded_witness": 32
+}

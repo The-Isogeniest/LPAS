@@ -9,3 +9,7 @@ results/paper/*.aux
 results/paper/*.log
 results/*_laptop*
 nizk_lazer/results/*_laptop*
+classical/target/
+classical/comparison/tgt/
+classical/comparison/tgt_sizes/target/
+classical/comparison/tgt_sizes/Cargo.lock

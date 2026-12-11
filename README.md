@@ -87,3 +87,38 @@ The measurements used in the paper are already included, under the label `wsl`
 The previous command can be used to reproduce the measurement results given in the paper (Table 5)
 
 
+## 4. Classical instantiation and comparison with TGT
+
+`classical/` is a Rust implementation of the same generic construction from classical primitives
+on secp256k1. `classical/comparison/` compares it with the PAS of Taylor et al. (TGT), run with
+their own code, and reproduces the classical comparison table of the paper.
+
+Install Rust and the packages that TGT's code needs:
+
+```bash
+curl --proto '=https' -sSf https://sh.rustup.rs | sh -s -- -y && source "$HOME/.cargo/env"
+sudo apt install build-essential m4 libssl-dev pkg-config
+```
+
+From the repository root, run the classical instantiation:
+
+```bash
+cd classical
+cargo test --release                            # checks all algorithms
+cargo run --release --bin demo -- --t 5 --n 8   # one full exchange with 5 of 8 proxies
+```
+
+From the repository root, reproduce the comparison table (5 of 8 proxies, as for the lattice
+instantiation):
+
+```bash
+cd classical/comparison
+CONFIGS="4,8" LPAS_HOST_LABEL=mine bash run_tgt.sh    # TGT; the first build takes about 5 minutes
+CONFIGS="4,8" LPAS_HOST_LABEL=mine bash run_ours.sh   # ours
+python3 compare.py --label mine                       # the table: results/compare_mine_paper.tex
+```
+
+In these scripts a setting (t, n) runs with t + 1 active proxies, as in TGT's benchmark, so `4,8`
+is 5 of 8; without `CONFIGS`, they measure all nine settings of TGT's paper. The path of the
+repository must not contain spaces. The measurements used in the paper are included in
+`classical/comparison/results/`, under the label `wsl_5of8`.

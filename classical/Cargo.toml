@@ -1,0 +1,24 @@
+[package]
+name = "lpas-classical"
+version = "0.1.0"
+edition = "2021"
+description = "Classical (secp256k1) instantiation of the generic LPAS / threshold PAS construction"
+license = "MIT"
+
+[dependencies]
+k256 = { version = "0.13", features = ["arithmetic", "hash2curve", "std"] }
+sha2 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+
+[[bin]]
+name = "demo"
+path = "src/bin/demo.rs"

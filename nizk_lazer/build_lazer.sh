@@ -8,7 +8,7 @@
 # Requirements: x86-64 Linux with AES-NI, gcc/g++ >= 13, make, git, cmake,
 # GMP and MPFR development headers, Python >= 3.10 with cffi and numpy.
 # (Ubuntu: sudo apt install build-essential cmake git libgmp-dev libmpfr-dev
-#  python3-dev python3-cffi; without root see setup_toolchain_noroot.sh.)
+#  python3-dev python3-cffi.)
 #
 # AVX-512 is NOT required: only LaZer's optional LaBRADOR and lattice-hash
 # back ends use it, and the "lin" proofs used by LPAS need neither.

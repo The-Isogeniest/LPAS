@@ -1,0 +1,9 @@
+function,t,n,iters,mean_ns
+AdGen,7,10,32,62366
+AdVerify,7,10,32,99567
+ProxGen,7,10,1,1209970726
+ProxGen-Compute,7,10,1,59714934
+Combine,7,10,32,272607234
+Adapt,7,10,32,12421267
+ProxExt,7,10,32,20
+ReqExt,7,10,32,71756
