@@ -2,13 +2,18 @@
 
 
 
-Python implementation of the proposed LPAS in the paper
-. It covers all three instantiations of the paper:
-* single-proxy LPAS;
-* threshold LPAS over Pino–Niot;
-* threshold LPAS over TRaccoon.
+This repository contains two implementations of the generic PAS construction of the paper:
 
-All three come with the lattice TDPKE and real NIZK proofs from LaZer.
+* **Lattice instantiation (Python)**: LPAS, in the repository root (Sections 1–3). It covers all
+  three instantiations of the paper:
+  * single-proxy LPAS;
+  * threshold LPAS over Pino–Niot;
+  * threshold LPAS over TRaccoon.
+
+  All three come with the lattice TDPKE and real NIZK proofs from LaZer.
+* **Classical instantiation (Rust)**: the same construction from classical primitives on
+  secp256k1, in `classical/`, together with the comparison with the PAS of Taylor et al.
+  (Section 4).
 
 ## Protocol overview
 
